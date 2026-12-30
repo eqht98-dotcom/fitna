@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@500;700&family=El+Messiri:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#10243a;--deep:#0a1828;--panel:#16304b;--panel2:#1c3a59;--line:#2a4a6b;--gold:#f2a900;--gold2:#ffc93c;--ink:#f6f1e7;--mute:#9fb0c2;--a:#f2a900;--b:#4fb3ff;--ok:#5fd39a;--bad:#ff6b6b;--disp:"Reem Kufi","El Messiri",sans-serif;--ui:"El Messiri","Noto Naskh Arabic",sans-serif}
+:root{color-scheme:dark;--bg:#10243a;--deep:#0a1828;--panel:#16304b;--panel2:#1c3a59;--line:#2a4a6b;--gold:#f2a900;--gold2:#ffc93c;--ink:#f6f1e7;--mute:#9fb0c2;--a:#f2a900;--b:#4fb3ff;--ok:#5fd39a;--bad:#ff6b6b;--disp:"El Messiri","Noto Naskh Arabic",sans-serif;--ui:"El Messiri","Noto Naskh Arabic",sans-serif}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;color:var(--ink);font:18px/1.6 var(--ui);overflow-x:clip;min-height:100vh;background:radial-gradient(ellipse at 50% -20%,#1f4266 0%,var(--bg) 50%,var(--deep) 100%) fixed}
 body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.06;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80'%3E%3Ccircle cx='40' cy='40' r='2' fill='%23f6f1e7'/%3E%3C/svg%3E")}
@@ -506,6 +506,7 @@ header{background:var(--navy);border-bottom:0;position:sticky;top:0;z-index:20;b
 #cgrid .csubs{font-size:13px;padding:10px;text-align:center}
 @media(max-width:640px){#cgrid .cgrid2{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}#cgrid .cname{font-size:13px;min-height:38px}.cgroup{padding:30px 8px 12px}}
 #cgrid{display:block}
+button,input,textarea,select,summary{font-family:var(--ui)}
 /* card board */
 .bwrap{padding-top:18px;max-width:1400px}
 .bturn{text-align:center;font:700 22px/1.4 var(--disp);margin-bottom:12px}
