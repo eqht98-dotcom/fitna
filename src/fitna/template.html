@@ -28,6 +28,8 @@ h1,h2,h3{line-height:1.1;margin:0;font-weight:700}
 .allsec{padding:18px 12px}.allsec .cgrid{gap:14px}.allsec .cat{flex:0 1 270px;min-height:150px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:16px 14px}.allsec .cat em{font-style:normal;font-size:.78rem;line-height:1.6;opacity:.78;text-align:center}.allsec .cat .nm{font-size:1.25rem}#cgrid.in .allsec .cat{animation:secIn .6s cubic-bezier(.2,1.2,.4,1) backwards;animation-delay:calc(var(--d,0)*60ms)}.qsub{opacity:.7;font-size:.85em;font-weight:400}
 </style>
 <style>.qflags{display:flex;justify-content:center;gap:16px;flex-wrap:wrap}.qflags:not(:empty){margin-bottom:14px}.qflags img{height:clamp(54px,8vh,74px);border-radius:6px;box-shadow:0 10px 26px rgba(0,0,0,.5);animation:flagIn .7s cubic-bezier(.2,1.4,.4,1) .4s backwards}.qflags.big img{height:clamp(110px,20vh,220px);border-radius:10px}
+#qflags img.photo{height:auto;max-height:clamp(200px,40vh,440px);max-width:min(100%,760px);object-fit:contain;border-radius:12px}
+#qans .credit{display:block;font-size:12px;font-weight:400;opacity:.75;margin-top:6px;color:inherit;text-decoration:none}
 #qflags img.shape{height:clamp(140px,28vh,280px);box-shadow:none;border-radius:0;filter:drop-shadow(0 8px 18px rgba(16,36,58,.35))}
 #qflags .zoomw{width:clamp(160px,32vh,300px);aspect-ratio:4/3;overflow:hidden;border-radius:12px;box-shadow:0 10px 26px rgba(0,0,0,.5);animation:flagIn .7s cubic-bezier(.2,1.4,.4,1) .4s backwards}
 #qflags .zoomw img{width:100%;height:100%;display:block;transform:scale(2.5);border-radius:0;box-shadow:none;animation:none}@keyframes flagIn{from{opacity:0;transform:perspective(600px) rotateY(80deg) scale(.6)}}.ans img.flag{height:42px;vertical-align:middle;margin-inline-end:12px;border-radius:5px;box-shadow:0 4px 12px rgba(0,0,0,.4)}</style>
@@ -243,7 +245,7 @@ header{display:flex;align-items:center;justify-content:space-between;gap:12px;pa
       <details><summary>كم يستغرق اللعب؟</summary><p>بين أربعين دقيقة وساعة تقريباً، حسب وقت الإجابة الذي تختارونه.</p></details>
       <details><summary>هل تتكرر الأسئلة؟</summary><p>لا تتكرر على الجهاز نفسه حتى تنفد أسئلة القسم كلها، وهذا يستغرق وقتاً طويلاً.</p></details>
       <details><summary>كيف تُحسب النقاط؟</summary><p>للسؤال ٢٠٠ أو ٤٠٠ أو ٦٠٠ نقطة حسب صعوبته، وفي اللوحة خانة مخفية تضاعف النقاط.</p></details>
-      <details><summary>من أين الصور والخرائط؟</summary><p>الأعلام من مكتبة flag-icons (رخصة MIT)، وأشكال الدول مرسومة من بيانات world-countries (رخصة ODbL، © mledoze/countries).</p></details>
+      <details><summary>من أين الصور والخرائط؟</summary><p>الأعلام من مكتبة flag-icons (رخصة MIT)، وأشكال الدول مرسومة من بيانات world-countries (رخصة ODbL، © mledoze/countries). صور المعالم من ويكيميديا كومنز برخص حرة، ويظهر اسم المصوّر والرخصة تحت كل صورة عند عرض الإجابة.</p></details>
       <details><summary>من يقرر أن الإجابة صحيحة؟</summary><p>مقدّم اللعبة: يعرض الإجابة ثم يضغط على اسم الفريق الذي أصاب.</p></details>
     </section>
     <section class="cta2">
@@ -593,6 +595,12 @@ const VC=1000;SECS.forEach((s,si)=>{const v={id:VC+si,n:s.n,ic:s.ic,count:s.subs
 const FL={{FLMAP}};const FLK=Object.keys(FL).sort((a,b)=>b.length-a.length);
 const FLAGCATS=new Set(['أعلام الدول','عواصم ودول','دول العالم','مساحات الدول','كأس العالم','الخليج والعرب','جغرافيا','ما هي الدولة؟','حروف الدول','شكل الدولة','زووم العلم']);
 function flagsIn(t){let s=t;const out=[];for(const k of FLK){let i=s.indexOf(k);while(i>=0){if(FL[k]&&!out.includes(FL[k]))out.push(FL[k]);s=s.slice(0,i)+'¤'.repeat(k.length)+s.slice(i+k.length);i=s.indexOf(k)}}return out.slice(0,3)}
+const WM='https://upload.wikimedia.org/wikipedia/commons/',photoName=p=>p.split('/').slice(2).join('/');
+const photoImg=p=>{const n=encodeURIComponent(photoName(p)),b=WM+'thumb/'+p.split('/').slice(0,2).join('/')+'/'+n;return `<img class="photo" src="${b}/960px-${n}" alt="" onerror="if(!this.dataset.f){this.dataset.f=1;this.src='${b}/500px-${n}'}else if(this.dataset.f==1){this.dataset.f=2;this.src='${WM+p.split('/').slice(0,2).join('/')}/${n}'}">`};
+const CREDITS={};
+function photoCredit(p){const f=photoName(p),put=c=>{const el=$('qans');if(el&&!el.querySelector('.credit'))el.insertAdjacentHTML('beforeend',`<a class="credit" target="_blank" rel="noopener" href="https://commons.wikimedia.org/wiki/File:${encodeURIComponent(f)}">الصورة: ${esc(c)} · ويكيميديا كومنز</a>`)};
+ if(CREDITS[f])return put(CREDITS[f]);put('ويكيميديا كومنز');if(CREDITS[f]===0)return;CREDITS[f]=0;
+ fetch('https://commons.wikimedia.org/w/api.php?action=query&format=json&origin=*&prop=imageinfo&iiprop=extmetadata&iiextmetadatafilter=LicenseShortName|Artist&titles=File:'+encodeURIComponent(f)).then(r=>r.json()).then(j=>{const m=Object.values(j.query.pages)[0].imageinfo[0].extmetadata,d=document.createElement('div');d.innerHTML=m.Artist?m.Artist.value:'';CREDITS[f]=(d.textContent.trim().slice(0,70)||'مجهول')+' — '+(m.LicenseShortName?m.LicenseShortName.value:'');const a=document.querySelector('#qans .credit');if(a)a.textContent='الصورة: '+CREDITS[f]+' · ويكيميديا كومنز'}).catch(()=>{})}
 const fimg=c=>`<img class="flag" src="flags/${c}.svg" alt="">`;
 const FLAGS=Object.fromEntries(Object.entries({en:'gb-eng',es:'es',de:'de',it:'it',fr:'fr'}).map(([k,v])=>[k,`<image href="flags/${v}.svg" x="-14" y="0" width="92" height="72" preserveAspectRatio="xMidYMid slice"/>`]));
 const PATS=[
@@ -815,10 +823,10 @@ function renderQ(){
  $('q').classList.toggle('gold',!!q.jack||d[0]===600);
  {let rb=document.querySelector('#q .ribbon');if(q.jack||d[0]===600){if(!rb){rb=document.createElement('div');rb.className='ribbon';document.querySelector('#q .qbox').appendChild(rb)}rb.textContent=q.jack?'سؤال المضاعفة':'سؤال ذهبي'}else if(rb)rb.remove()}
  $('qteam').innerHTML=`يجيب: <b style="color:${col(q.team)}">${esc(S.teams[q.team].n)}</b>`;
- const im=d[1].match(/^\[(flag|shape|zoom):([a-z-]+)(?:@(\d+),(\d+))?\]\s*/),fm=im&&im[1]==='flag'?[im[0],im[2]]:null,qt=im?d[1].slice(im[0].length):d[1],fcat=FLAGCATS.has(SUB[d[3]??q.c].n);
- {const key=q.c+'-'+q.i;if(shownKey!==key){const qf=$('qflags');qf.classList.toggle('big',!!im);qf.innerHTML=!im?(fcat?flagsIn(qt).map(fimg).join(''):''):im[1]==='flag'?fimg(im[2]):im[1]==='shape'?`<img class="shape" src="shapes/${im[2]}.svg" alt="">`:`<div class="zoomw"><img src="flags/${im[2]}.svg" alt="" style="transform-origin:${im[3]}% ${im[4]}%"></div>`}}
+ const im=d[1].match(/^\[(flag|shape|zoom|photo):([^\]@]+)(?:@(\d+),(\d+))?\]\s*/),fm=im&&im[1]==='flag'?[im[0],im[2]]:null,qt=im?d[1].slice(im[0].length):d[1],fcat=FLAGCATS.has(SUB[d[3]??q.c].n);
+ {const key=q.c+'-'+q.i;if(shownKey!==key){const qf=$('qflags');qf.classList.toggle('big',!!im);qf.innerHTML=!im?(fcat?flagsIn(qt).map(fimg).join(''):''):im[1]==='flag'?fimg(im[2]):im[1]==='photo'?photoImg(im[2]):im[1]==='shape'?`<img class="shape" src="shapes/${im[2]}.svg" alt="">`:`<div class="zoomw"><img src="flags/${im[2]}.svg" alt="" style="transform-origin:${im[3]}% ${im[4]}%"></div>`}}
  {const key=q.c+'-'+q.i;if(shownKey!==key&&!RM){shownKey=key;$('qtext').innerHTML=qt.split(' ').map((w,k)=>`<span class="w" style="--i:${k}">${esc(w)} </span>`).join('')}else if(shownKey!==key||RM){shownKey=key;$('qtext').textContent=qt}}
- $('qans').innerHTML=(im&&im[1]!=='flag'?fimg(im[2]):fcat&&!im?flagsIn(d[2]).filter(x=>!flagsIn(qt).includes(x)).map(fimg).join(''):'')+esc(d[2]);$('qans').classList.toggle('hide',q.phase!=='reveal');
+ $('qans').innerHTML=(im&&im[1]==='photo'?'':im&&im[1]!=='flag'?fimg(im[2]):fcat&&!im?flagsIn(d[2]).filter(x=>!flagsIn(qt).includes(x)).map(fimg).join(''):'')+esc(d[2]);$('qans').classList.toggle('hide',q.phase!=='reveal');if(im&&im[1]==='photo'&&q.phase==='reveal')photoCredit(im[2]);
  $('timerBox').classList.toggle('hide',q.phase==='reveal');
  $('qstatus').textContent=q.phase==='reveal'?'من أجاب إجابة صحيحة؟':q.msg;
  $('flags').innerHTML=(q.flags.double?'<span>جوابان مفعّلة</span>':'')+(q.flags.pit?'<span>الاستحواذ مفعّل</span>':'')+(q.flags.block?'<span>الفرصة محجوبة عن الخصم</span>':'');
