@@ -17,4 +17,5 @@ for f in os.listdir('/home/claude/data/bank2'):
 os.makedirs('site/flags', exist_ok=True)
 for code in set(v for v in FLM.values() if v) | {'gb-eng', 'es', 'de', 'it', 'fr'}:
     shutil.copy(f'/home/claude/data/node_modules/flag-icons/flags/4x3/{code}.svg', f'site/flags/{code}.svg')
+shutil.copytree('/home/claude/data/shapes', 'site/shapes')
 open('/tmp/g.js', 'w').write(re.findall(r'<script>(.*?)</script>', out, re.S)[-1])
