@@ -4,9 +4,8 @@ const D={"خمّن الملعب": [[200, "كامب نو (برشلونة)", "Camp
 const api=(host,params)=>fetch('https://'+host+'/w/api.php?format=json&origin=*&'+params).then(r=>r.json());
 (async()=>{const lines=[];for(const [cat,L] of Object.entries(D)){
  const sec=document.createElement('div');sec.innerHTML='<h2>'+cat+'</h2><div class=g></div>';out.appendChild(sec);const g=sec.querySelector('.g');
- const j=await api('en.wikipedia.org','action=query&prop=pageimages&piprop=name&redirects=1&titles='+encodeURIComponent(L.map(x=>x[2]).join('|')));
- const map={};(j.query.normalized||[]).forEach(n=>map[n.from]=n.to);const red={};(j.query.redirects||[]).forEach(n=>red[n.from]=n.to);
- const byTitle={};Object.values(j.query.pages).forEach(p=>byTitle[p.title]=p.pageimage);
+ const map={},red={},byTitle={};for(let q=0;q<L.length;q+=40){const j=await api('en.wikipedia.org','action=query&prop=pageimages&piprop=name&redirects=1&titles='+encodeURIComponent(L.slice(q,q+40).map(x=>x[2]).join('|')));
+ (j.query.normalized||[]).forEach(n=>map[n.from]=n.to);(j.query.redirects||[]).forEach(n=>red[n.from]=n.to);Object.values(j.query.pages).forEach(p=>byTitle[p.title]=p.pageimage)}
  const files=L.map(x=>{let t=x[2].replace(/_/g,' ');t=map[x[2]]||t;t=red[t]||t;return byTitle[t]||null});
  const fl=[...new Set(files.filter(Boolean))];const info={};
  for(let i=0;i<fl.length;i+=45){const k=await api('commons.wikimedia.org','action=query&prop=imageinfo&iiprop=url|extmetadata&iiurlwidth=330&iiextmetadatafilter=LicenseShortName&titles='+encodeURIComponent(fl.slice(i,i+45).map(f=>'File:'+f).join('|')));
