@@ -12,7 +12,9 @@ const api=(host,params)=>fetch('https://'+host+'/w/api.php?format=json&origin=*&
  for(let i=0;i<fl.length;i+=45){const k=await api('commons.wikimedia.org','action=query&prop=imageinfo&iiprop=url|extmetadata&iiurlwidth=330&iiextmetadatafilter=LicenseShortName&titles='+encodeURIComponent(fl.slice(i,i+45).map(f=>'File:'+f).join('|')));
   const nm={};(k.query.normalized||[]).forEach(n=>nm[n.to]=n.from);
   Object.values(k.query.pages).forEach(p=>{const f=(nm[p.title]||p.title).slice(5);if(p.imageinfo){const ii=p.imageinfo[0];info[f.replace(/ /g,'_')]={u:ii.thumburl,l:(ii.extmetadata.LicenseShortName||{}).value||'?'}}})}
- L.forEach((x,i)=>{const f=files[i],I=f&&info[f];g.insertAdjacentHTML('beforeend',`<figure><b>${i}</b>${I?`<img src="${I.u}">`:'<img class=bad>'}<figcaption>${x[0]} ${x[1]} ${I?I.l:'NONE'}</figcaption></figure>`);
+ L.forEach((x,i)=>{const f=files[i],I=f&&info[f];g.insertAdjacentHTML('beforeend',`<figure><b>${i}</b>${I?`<img data-src="${I.u}">`:'<img class=bad>'}<figcaption>${x[0]} ${x[1]} ${I?I.l:'NONE'}</figcaption></figure>`);
   lines.push(cat+'#'+i+'|'+(I?f:'-')+'|'+(I?I.l:'-'))})}
- m.textContent=lines.join('\n');document.title='done'})();
+ m.textContent=lines.join('\n');
+ const imgs=[...document.querySelectorAll('img[data-src]')];for(const im of imgs){await new Promise(res=>{let tries=0;const go=()=>{im.onload=res;im.onerror=()=>{if(++tries<4)setTimeout(go,3000);else{im.classList.add('bad');res()}};im.src=im.dataset.src+(tries?'?r='+tries:'')};go()});await new Promise(r=>setTimeout(r,120))}
+ document.title='done'})();
 </script>
