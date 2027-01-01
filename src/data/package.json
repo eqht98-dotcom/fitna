@@ -1,0 +1,23 @@
+{
+  "name": "data",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "cldr-localenames-full": "^49.0.0",
+    "cldr-numbers-full": "^49.0.0",
+    "countries-list": "^3.4.1",
+    "flag-icons": "^7.9.0",
+    "i18n-iso-countries": "^7.14.0",
+    "periodic-table": "^0.0.8",
+    "quran-json": "^3.1.2",
+    "quran-meta": "^7.1.0",
+    "world-countries": "^5.1.0"
+  }
+}
