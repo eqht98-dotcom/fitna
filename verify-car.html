@@ -5,7 +5,7 @@ const q=`SELECT ?t ?teamLabel ?start ?loan WHERE { VALUES ?t { ${T.map(t=>JSON.s
  ?p p:P54 ?s. ?s ps:P54 ?team. FILTER NOT EXISTS { ?team wdt:P31/wdt:P279* wd:Q6979593 }
  OPTIONAL { ?s pq:P580 ?start } OPTIONAL { ?s pq:P1642 ?acq. FILTER(?acq=wd:Q2914547) BIND("L" AS ?loan) }
  SERVICE wikibase:label { bd:serviceParam wikibase:language "en". } }`;
-fetch('https://query.wikidata.org/sparql?format=json&query='+encodeURIComponent(q)).then(r=>r.json()).then(j=>{const by={};
+fetch('https://query.wikidata.org/sparql',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded','Accept':'application/sparql-results+json'},body:'query='+encodeURIComponent(q)}).then(r=>r.json()).then(j=>{const by={};
  j.results.bindings.forEach(b=>{(by[b.t.value]=by[b.t.value]||[]).push([(b.start||{}).value||'?',b.teamLabel.value+(b.loan?'(L)':'')])});
  m.textContent=T.map(t=>t+': '+(by[t]||[]).sort().map(x=>x[1]+' '+x[0].slice(0,4)).join(' > ')).join('\n');document.title='done'}).catch(e=>m.textContent='ERR '+e)
 </script>
