@@ -29,6 +29,9 @@ h1,h2,h3{line-height:1.1;margin:0;font-weight:700}
 </style>
 <style>.qflags{display:flex;justify-content:center;gap:16px;flex-wrap:wrap}.qflags:not(:empty){margin-bottom:14px}.qflags img{height:clamp(54px,8vh,74px);border-radius:6px;box-shadow:0 10px 26px rgba(0,0,0,.5);animation:flagIn .7s cubic-bezier(.2,1.4,.4,1) .4s backwards}.qflags.big img{height:clamp(110px,20vh,220px);border-radius:10px}
 #qflags img.photo{height:auto;max-height:clamp(200px,40vh,440px);max-width:min(100%,760px);object-fit:contain;border-radius:12px}
+#qflags .pz{width:clamp(240px,52vh,560px)}
+#qflags .zoomw.pz img.photo{width:100%;height:100%;object-fit:cover;max-height:none;max-width:none;transform:scale(2.6);transition:transform .9s ease}
+#qflags.rev .zoomw.pz img.photo{transform:scale(1)}
 #qans .credit{display:block;font-size:12px;font-weight:400;opacity:.75;margin-top:6px;color:inherit;text-decoration:none}
 #qflags img.shape{height:clamp(140px,28vh,280px);box-shadow:none;border-radius:0;filter:drop-shadow(0 8px 18px rgba(16,36,58,.35))}
 #qflags .zoomw{width:clamp(160px,32vh,300px);aspect-ratio:4/3;overflow:hidden;border-radius:12px;box-shadow:0 10px 26px rgba(0,0,0,.5);animation:flagIn .7s cubic-bezier(.2,1.4,.4,1) .4s backwards}
@@ -823,10 +826,10 @@ function renderQ(){
  $('q').classList.toggle('gold',!!q.jack||d[0]===600);
  {let rb=document.querySelector('#q .ribbon');if(q.jack||d[0]===600){if(!rb){rb=document.createElement('div');rb.className='ribbon';document.querySelector('#q .qbox').appendChild(rb)}rb.textContent=q.jack?'سؤال المضاعفة':'سؤال ذهبي'}else if(rb)rb.remove()}
  $('qteam').innerHTML=`يجيب: <b style="color:${col(q.team)}">${esc(S.teams[q.team].n)}</b>`;
- const im=d[1].match(/^\[(flag|shape|zoom|photo):([^\]@]+)(?:@(\d+),(\d+))?\]\s*/),fm=im&&im[1]==='flag'?[im[0],im[2]]:null,qt=im?d[1].slice(im[0].length):d[1],fcat=FLAGCATS.has(SUB[d[3]??q.c].n);
- {const key=q.c+'-'+q.i;if(shownKey!==key){const qf=$('qflags');qf.classList.toggle('big',!!im);qf.innerHTML=!im?(fcat?flagsIn(qt).map(fimg).join(''):''):im[1]==='flag'?fimg(im[2]):im[1]==='photo'?photoImg(im[2]):im[1]==='shape'?`<img class="shape" src="shapes/${im[2]}.svg" alt="">`:`<div class="zoomw"><img src="flags/${im[2]}.svg" alt="" style="transform-origin:${im[3]}% ${im[4]}%"></div>`}}
+ const im=d[1].match(/^\[(flag|shape|zoom|photo|pzoom):([^\]@]+)(?:@(\d+),(\d+))?\]\s*/),fm=im&&im[1]==='flag'?[im[0],im[2]]:null,qt=im?d[1].slice(im[0].length):d[1],fcat=FLAGCATS.has(SUB[d[3]??q.c].n);
+ {const key=q.c+'-'+q.i;if(shownKey!==key){const qf=$('qflags');qf.classList.toggle('big',!!im);qf.innerHTML=!im?(fcat?flagsIn(qt).map(fimg).join(''):''):im[1]==='flag'?fimg(im[2]):im[1]==='photo'?photoImg(im[2]):im[1]==='pzoom'?`<div class="zoomw pz">${photoImg(im[2]).replace('<img ',`<img style="transform-origin:${im[3]}% ${im[4]}%" `)}</div>`:im[1]==='shape'?`<img class="shape" src="shapes/${im[2]}.svg" alt="">`:`<div class="zoomw"><img src="flags/${im[2]}.svg" alt="" style="transform-origin:${im[3]}% ${im[4]}%"></div>`}}
  {const key=q.c+'-'+q.i;if(shownKey!==key&&!RM){shownKey=key;$('qtext').innerHTML=qt.split(' ').map((w,k)=>`<span class="w" style="--i:${k}">${esc(w)} </span>`).join('')}else if(shownKey!==key||RM){shownKey=key;$('qtext').textContent=qt}}
- $('qans').innerHTML=(im&&im[1]==='photo'?'':im&&im[1]!=='flag'?fimg(im[2]):fcat&&!im?flagsIn(d[2]).filter(x=>!flagsIn(qt).includes(x)).map(fimg).join(''):'')+esc(d[2]);$('qans').classList.toggle('hide',q.phase!=='reveal');if(im&&im[1]==='photo'&&q.phase==='reveal')photoCredit(im[2]);
+ $('qans').innerHTML=(im&&(im[1]==='photo'||im[1]==='pzoom')?'':im&&im[1]!=='flag'?fimg(im[2]):fcat&&!im?flagsIn(d[2]).filter(x=>!flagsIn(qt).includes(x)).map(fimg).join(''):'')+esc(d[2]);$('qans').classList.toggle('hide',q.phase!=='reveal');$('qflags').classList.toggle('rev',q.phase==='reveal');if(im&&(im[1]==='photo'||im[1]==='pzoom')&&q.phase==='reveal')photoCredit(im[2]);
  $('timerBox').classList.toggle('hide',q.phase==='reveal');
  $('qstatus').textContent=q.phase==='reveal'?'من أجاب إجابة صحيحة؟':q.msg;
  $('flags').innerHTML=(q.flags.double?'<span>جوابان مفعّلة</span>':'')+(q.flags.pit?'<span>الاستحواذ مفعّل</span>':'')+(q.flags.block?'<span>الفرصة محجوبة عن الخصم</span>':'');
