@@ -1,0 +1,11 @@
+<!doctype html><meta charset=utf8><pre id=m>loading</pre><script>
+const T=["Cristiano Ronaldo", "Lionel Messi", "Neymar", "Karim Benzema", "Zlatan Ibrahimović", "David Beckham", "Mohamed Salah", "Kylian Mbappé", "Luis Suárez", "Ronaldinho", "Wayne Rooney", "Robert Lewandowski", "Erling Haaland", "Sadio Mané", "Riyad Mahrez", "Eden Hazard", "Luka Modrić", "Antoine Griezmann", "Gareth Bale", "Virgil van Dijk", "Kevin De Bruyne", "Yassine Bounou", "Ángel Di María", "Sergio Ramos", "Andrés Iniesta", "Thierry Henry", "Ronaldo (Brazilian footballer)", "Kaká", "Frank Lampard", "Paul Pogba", "Gianluigi Buffon", "Steven Gerrard", "Julián Álvarez", "Mesut Özil", "Arjen Robben", "Wesley Sneijder", "Edinson Cavani", "Didier Drogba", "Andrea Pirlo", "Aleksandar Mitrović", "Malcom (footballer, born 1997)", "Rúben Neves", "Sergej Milinković-Savić", "Kalidou Koulibaly", "Victor Osimhen", "Roberto Firmino", "N'Golo Kanté"];
+const q=`SELECT ?t ?teamLabel ?start ?loan WHERE { VALUES ?t { ${T.map(t=>JSON.stringify(t)+'@en').join(' ')} }
+ ?a schema:about ?p; schema:isPartOf <https://en.wikipedia.org/>; schema:name ?t.
+ ?p p:P54 ?s. ?s ps:P54 ?team. FILTER NOT EXISTS { ?team wdt:P31/wdt:P279* wd:Q6979593 }
+ OPTIONAL { ?s pq:P580 ?start } OPTIONAL { ?s pq:P1642 ?acq. FILTER(?acq=wd:Q2914547) BIND("L" AS ?loan) }
+ SERVICE wikibase:label { bd:serviceParam wikibase:language "en". } }`;
+fetch('https://query.wikidata.org/sparql?format=json&query='+encodeURIComponent(q)).then(r=>r.json()).then(j=>{const by={};
+ j.results.bindings.forEach(b=>{(by[b.t.value]=by[b.t.value]||[]).push([(b.start||{}).value||'?',b.teamLabel.value+(b.loan?'(L)':'')])});
+ m.textContent=T.map(t=>t+': '+(by[t]||[]).sort().map(x=>x[1]+' '+x[0].slice(0,4)).join(' > ')).join('\n');document.title='done'}).catch(e=>m.textContent='ERR '+e)
+</script>
